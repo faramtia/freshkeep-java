@@ -1,8 +1,6 @@
 # FreshKeep – Inventaris Toko Kelontong (kerangka project)
 
-Kerangka folder untuk project OOP kelompok (3 anggota). Semua file Java masih kosong (stub) dan berisi komentar `TODO` tentang tugasnya.
-Asumsi teknologi: Java 17, Java Swing, MySQL (JDBC), Maven. Sesuaikan jika dosen menentukan lain.
-
+Kerangka folder untuk project OOP kelompok (3 anggota).
 ## Struktur
 
 ```
