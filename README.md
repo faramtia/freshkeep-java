@@ -36,10 +36,3 @@ FreshKeep/
 | Inheritance | `ProdukMakanan`, `ProdukMinuman`, `ProdukNonMakanan` mewarisi `Produk` |
 | Polymorphism | `getInfoKhusus()` di-override di setiap subclass produk |
 | Abstraction | `Produk` abstract (tidak bisa dibuat langsung); repository berupa interface |
-
-## Hal yang perlu disepakati sebelum coding
-
-1. Atribut dan nama method (`tambahStok()`, `kurangiStok()`, `hitungTotalStok()`, `getInfoKhusus()`) agar modul bisa digabung tanpa konflik.
-2. Hubungan antarclass: satu `Produk` punya banyak `BatchProduk`; `TransaksiStok` mengacu ke produk dan batch.
-3. Teknologi antarmuka (Swing atau web) dan apakah database wajib, sesuai ketentuan dosen.
-4. Tambahan dari kami yang tidak ada di resume dan boleh diubah: `stokMinimum` pada `Produk` (untuk notifikasi stok menipis), enum `JenisTransaksi` dan `StatusKedaluwarsa`, serta `tanggal_kedaluwarsa` yang boleh kosong untuk produk tanpa masa berlaku.
