@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | FreshKeep</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">📦</div>
+            <div class="brand-text">
+                <h2>FreshKeep</h2>
+                <p>Inventory Management</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU UTAMA</p>
+
+        <nav class="menu">
+
+            <a href="/" class="active">
+                <span class="menu-icon">▦</span>
+                <span class="menu-label">Dashboard</span>
+            </a>
+
+            <a href="/produk">
+                <span class="menu-icon">📦</span>
+                <span class="menu-label">Data Produk</span>
+            </a>
+
+            <a href="/kategori">
+                <span class="menu-icon">▤</span>
+                <span class="menu-label">Kategori</span>
+            </a>
+
+            <a href="/barang-masuk">
+                <span class="menu-icon">📥</span>
+                <span class="menu-label">Barang Masuk</span>
+            </a>
+
+            <a href="/barang-keluar">
+                <span class="menu-icon">📤</span>
+                <span class="menu-label">Barang Keluar</span>
+            </a>
+
+            <p class="menu-title">LAINNYA</p>
+
+            <a href="/kedaluwarsa">
+                <span class="menu-icon">⏰</span>
+                <span class="menu-label">Kedaluwarsa</span>
+            </a>
+
+            <a href="/laporan">
+                <span class="menu-icon">📊</span>
+                <span class="menu-label">Laporan</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <h3>Dashboard</h3>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+
+                <div class="profile-info">
+                    <p>Administrator</p>
+                    <span>Pengelola Toko</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <section class="content">
+
+            <!-- WELCOME -->
+            <div class="welcome">
+                <h1>Selamat Datang di FreshKeep 👋</h1>
+                <p>
+                    Berikut ringkasan informasi persediaan barang toko.
+                </p>
+            </div>
+
+            <!-- ERROR MESSAGE -->
+            <div class="alert alert-danger"
+                 th:if="${errorDashboard != null}"
+                 th:text="${errorDashboard}">
+                Gagal mengambil data Dashboard.
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats">
+
+                <!-- TOTAL PRODUK -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Total Produk</span>
+                        <div class="stat-icon green">📦</div>
+                    </div>
+
+                    <h2 th:text="${totalProduk != null ? totalProduk : 0}">
+                        0
+                    </h2>
+
+                    <small>Produk terdaftar</small>
+
+                </div>
+
+                <!-- STOK MENIPIS -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Stok Menipis</span>
+                        <div class="stat-icon yellow">⚠️</div>
+                    </div>
+
+                    <h2 th:text="${stokMenipis != null ? stokMenipis : 0}">
+                        0
+                    </h2>
+
+                    <small>Produk perlu diperhatikan</small>
+
+                </div>
+
+                <!-- BARANG MASUK -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Barang Masuk</span>
+                        <div class="stat-icon blue">📥</div>
+                    </div>
+
+                    <h2 th:text="${totalBarangMasuk != null ? totalBarangMasuk : 0}">
+                        0
+                    </h2>
+
+                    <small>Transaksi barang masuk</small>
+
+                </div>
+
+                <!-- MENDEKATI KEDALUWARSA -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Mendekati Kedaluwarsa</span>
+                        <div class="stat-icon red">⏰</div>
+                    </div>
+
+                    <h2 th:text="${mendekatiKedaluwarsa != null ? mendekatiKedaluwarsa : 0}">
+                        0
+                    </h2>
+
+                    <small>Produk perlu diperiksa</small>
+
+                </div>
+
+            </div>
+
+            <!-- RECENT ACTIVITY -->
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Aktivitas Terbaru</h3>
+                    <span>Riwayat persediaan</span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Nama Produk</th>
+                                <th>Jenis Transaksi</th>
+                                <th>Jumlah</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <!-- EMPTY STATE -->
+                            <tr th:if="${aktivitasTerbaru == null || #lists.isEmpty(aktivitasTerbaru)}">
+                                <td colspan="5" class="empty-note">
+                                    Belum ada aktivitas transaksi.
+                                </td>
+                            </tr>
+
+                            <!-- TRANSACTION DATA -->
+                            <tr th:each="aktivitas : ${aktivitasTerbaru}">
+
+                                <td th:text="${aktivitas.namaProduk}">
+                                    Nama Produk
+                                </td>
+
+                                <td>
+                                    <span th:text="${aktivitas.jenisTransaksi}">
+                                        Jenis Transaksi
+                                    </span>
+                                </td>
+
+                                <td th:text="${aktivitas.jumlah}">
+                                    0
+                                </td>
+
+                                <td th:text="${aktivitas.tanggal}">
+                                    Tanggal
+                                </td>
+
+                                <td>
+                                    <span class="status-badge status-safe"
+                                          th:text="${aktivitas.status}">
+                                        Berhasil
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

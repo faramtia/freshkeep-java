@@ -68,6 +68,12 @@ public class StokService {
         this.transaksiRepository = transaksiRepository;
         this.connection = connection;
     }
+    
+
+    public List<BatchProduk> lihatSemuaBatch() throws SQLException {
+        return batchRepository.cariSemua();
+    }
+
 
     // =====================================================================
     // BARANG MASUK

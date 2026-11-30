@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barang Keluar - FreshKeep</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+        <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">📦</div>
+            <div class="brand-text">
+                <h2>FreshKeep</h2>
+                <p>Inventory Management</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU UTAMA</p>
+
+        <nav class="menu">
+
+            <a th:href="@{/}">
+                <span class="menu-icon">▦</span>
+                <span class="menu-label">Dashboard</span>
+            </a>
+
+            <a th:href="@{/produk}">
+                <span class="menu-icon">📦</span>
+                <span class="menu-label">Data Produk</span>
+            </a>
+
+            <a th:href="@{/kategori}">
+                <span class="menu-icon">▤</span>
+                <span class="menu-label">Kategori</span>
+            </a>
+
+            <a th:href="@{/barang-masuk}">
+                <span class="menu-icon">📥</span>
+                <span class="menu-label">Barang Masuk</span>
+            </a>
+
+            <a th:href="@{/barang-keluar}" class="active">
+                <span class="menu-icon">📤</span>
+                <span class="menu-label">Barang Keluar</span>
+            </a>
+
+            <p class="menu-title">LAINNYA</p>
+
+            <a th:href="@{/kedaluwarsa}">
+                <span class="menu-icon">⏰</span>
+                <span class="menu-label">Kedaluwarsa</span>
+            </a>
+
+            <a th:href="@{/laporan}">
+                <span class="menu-icon">📊</span>
+                <span class="menu-label">Laporan</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Konten utama -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h3>Barang Keluar</h3>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div class="profile-info">
+                    <p>Administrator</p>
+                    <span>Pengelola Toko</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <div>
+                <h1>Barang Keluar</h1>
+                <p>Catat pengeluaran stok produk dari inventaris.</p>
+            </div>
+        </div>
+
+        <!-- Pesan berhasil -->
+        <div th:if="${success}"
+             class="alert alert-success"
+             th:text="${success}">
+        </div>
+
+        <!-- Pesan gagal -->
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+        <!-- Form barang keluar -->
+        <section class="content-card">
+            <h2>Form Pencatatan Barang Keluar</h2>
+
+            <form th:action="@{/barang-keluar/simpan}" method="post">
+
+                <div class="form-group">
+                    <label for="produkId">Pilih Produk</label>
+
+                    <select id="produkId" name="produkId" required>
+                        <option value="">-- Pilih Produk --</option>
+
+                        <option th:each="produk : ${daftarProduk}"
+                                th:value="${produk.id}"
+                                th:text="${produk.nama + ' - ' + produk.kategori}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jumlah">Jumlah Barang Keluar</label>
+
+                    <input type="number"
+                           id="jumlah"
+                           name="jumlah"
+                           min="1"
+                           placeholder="Masukkan jumlah barang"
+                           required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        Simpan Barang Keluar
+                    </button>
+
+                    <a th:href="@{/}" class="btn-secondary">
+                        Kembali
+                    </a>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - FreshKeep</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+        <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">📦</div>
+            <div class="brand-text">
+                <h2>FreshKeep</h2>
+                <p>Inventory Management</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU UTAMA</p>
+
+        <nav class="menu">
+
+            <a th:href="@{/}">
+                <span class="menu-icon">▦</span>
+                <span class="menu-label">Dashboard</span>
+            </a>
+
+            <a th:href="@{/produk}">
+                <span class="menu-icon">📦</span>
+                <span class="menu-label">Data Produk</span>
+            </a>
+
+            <a th:href="@{/kategori}">
+                <span class="menu-icon">▤</span>
+                <span class="menu-label">Kategori</span>
+            </a>
+
+            <a th:href="@{/barang-masuk}">
+                <span class="menu-icon">📥</span>
+                <span class="menu-label">Barang Masuk</span>
+            </a>
+
+            <a th:href="@{/barang-keluar}">
+                <span class="menu-icon">📤</span>
+                <span class="menu-label">Barang Keluar</span>
+            </a>
+
+            <p class="menu-title">LAINNYA</p>
+
+            <a th:href="@{/kedaluwarsa}">
+                <span class="menu-icon">⏰</span>
+                <span class="menu-label">Kedaluwarsa</span>
+            </a>
+
+            <a th:href="@{/laporan}" class="active">
+                <span class="menu-icon">📊</span>
+                <span class="menu-label">Laporan</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Konten utama -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h3>Laporan</h3>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div class="profile-info">
+                    <p>Administrator</p>
+                    <span>Pengelola Toko</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <div>
+                <h1>Laporan Inventaris</h1>
+                <p>Ringkasan data produk dan aktivitas stok FreshKeep.</p>
+            </div>
+
+            <button type="button"
+                    class="btn-primary"
+                    onclick="window.print()">
+                Cetak Laporan
+            </button>
+        </div>
+
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+        <!-- Ringkasan -->
+        <section class="report-summary">
+
+            <div class="report-card">
+                <p>Total Produk</p>
+                <h2 th:text="${totalProduk}">0</h2>
+            </div>
+
+            <div class="report-card">
+                <p>Transaksi Masuk</p>
+                <h2 th:text="${totalTransaksiMasuk}">0</h2>
+                <small>
+                    <span th:text="${totalBarangMasuk}">0</span>
+                    unit barang
+                </small>
+            </div>
+
+            <div class="report-card">
+                <p>Transaksi Keluar</p>
+                <h2 th:text="${totalTransaksiKeluar}">0</h2>
+                <small>
+                    <span th:text="${totalBarangKeluar}">0</span>
+                    unit barang
+                </small>
+            </div>
+
+        </section>
+
+        <!-- Laporan stok -->
+        <section class="content-card">
+            <h2>Ringkasan Stok Produk</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Produk</th>
+                            <th>Kategori</th>
+                            <th>Satuan</th>
+                            <th>Stok Saat Ini</th>
+                            <th>Stok Minimum</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="produk, iter : ${daftarProduk}">
+                            <td th:text="${iter.count}"></td>
+                            <td th:text="${produk.nama}"></td>
+                            <td th:text="${produk.kategori}"></td>
+                            <td th:text="${produk.satuan}"></td>
+
+                            <td th:text="${stokProduk[produk.id]}"></td>
+
+                            <td th:text="${produk.stokMinimum}"></td>
+
+                            <td>
+                                <span th:if="${stokProduk[produk.id] <= produk.stokMinimum}"
+                                      class="status-badge status-danger">
+                                    Stok Menipis
+                                </span>
+
+                                <span th:if="${stokProduk[produk.id] > produk.stokMinimum}"
+                                      class="status-badge status-safe">
+                                    Stok Aman
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(daftarProduk)}">
+                            <td colspan="7" style="text-align:center;">
+                                Belum ada data produk.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Riwayat transaksi -->
+        <section class="content-card">
+            <h2>Riwayat Transaksi Stok</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>ID Transaksi</th>
+                            <th>ID Produk</th>
+                            <th>ID Batch</th>
+                            <th>Jenis Transaksi</th>
+                            <th>Jumlah</th>
+                            <th>ID Pengguna</th>
+                            <th>Tanggal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="transaksi, iter : ${daftarTransaksi}">
+                            <td th:text="${iter.count}"></td>
+                            <td th:text="${transaksi.id}"></td>
+                            <td th:text="${transaksi.produkId}"></td>
+                            <td th:text="${transaksi.batchId}"></td>
+
+                            <td>
+                                <span th:if="${transaksi.jenis.name() == 'MASUK'}"
+                                      class="status-badge status-safe">
+                                    Barang Masuk
+                                </span>
+
+                                <span th:if="${transaksi.jenis.name() == 'KELUAR'}"
+                                      class="status-badge status-warning">
+                                    Barang Keluar
+                                </span>
+                            </td>
+
+                            <td th:text="${transaksi.jumlah}"></td>
+                            <td th:text="${transaksi.userId}"></td>
+
+                            <td th:text="${#temporals.format(
+                                transaksi.tanggal,
+                                'dd-MM-yyyy HH:mm')}">
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(daftarTransaksi)}">
+                            <td colspan="8" style="text-align:center;">
+                                Belum ada riwayat transaksi.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

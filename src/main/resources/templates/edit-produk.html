@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Produk | FreshKeep</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">📦</div>
+            <div class="brand-text">
+                <h2>FreshKeep</h2>
+                <p>Inventory Management</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU UTAMA</p>
+
+        <nav class="menu">
+            <a href="/">
+                <span class="menu-icon">▦</span>
+                <span class="menu-label">Dashboard</span>
+            </a>
+
+            <a href="/produk" class="active">
+                <span class="menu-icon">📦</span>
+                <span class="menu-label">Data Produk</span>
+            </a>
+
+            <a href="/kategori">
+                <span class="menu-icon">▤</span>
+                <span class="menu-label">Kategori</span>
+            </a>
+
+            <a href="/barang-masuk">
+                <span class="menu-icon">📥</span>
+                <span class="menu-label">Barang Masuk</span>
+            </a>
+
+            <a href="/barang-keluar">
+                <span class="menu-icon">📤</span>
+                <span class="menu-label">Barang Keluar</span>
+            </a>
+
+            <p class="menu-title">LAINNYA</p>
+
+            <a href="/kedaluwarsa">
+                <span class="menu-icon">⏰</span>
+                <span class="menu-label">Kedaluwarsa</span>
+            </a>
+
+            <a href="/laporan">
+                <span class="menu-icon">📊</span>
+                <span class="menu-label">Laporan</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h3>Edit Produk</h3>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div class="profile-info">
+                    <p>Administrator</p>
+                    <span>Pengelola Toko</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="welcome">
+                <h1>Edit Produk</h1>
+                <p>Perbarui informasi produk FreshKeep.</p>
+            </div>
+
+            <div class="panel">
+
+                <h2>Form Edit Produk</h2>
+                <p>Ubah informasi produk sesuai kebutuhan.</p>
+
+                <div th:if="${error}" class="empty-note"
+                     th:text="${error}"></div>
+
+                <form th:action="@{/produk/edit/{id}(id=${produk.id})}"
+                      method="post">
+
+                    <div class="form-group">
+                        <label>Nama Produk</label>
+                        <input type="text"
+                               name="nama"
+                               th:value="${produk.nama}"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select name="kategori" required>
+                            <option value="MAKANAN"
+                                th:selected="${produk.kategori == 'MAKANAN'}">
+                                Makanan
+                            </option>
+
+                            <option value="MINUMAN"
+                                th:selected="${produk.kategori == 'MINUMAN'}">
+                                Minuman
+                            </option>
+
+                            <option value="NONMAKANAN"
+                                th:selected="${produk.kategori == 'NONMAKANAN'}">
+                                Nonmakanan
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Harga</label>
+                        <input type="number"
+                               name="harga"
+                               th:value="${produk.harga}"
+                               min="0"
+                               step="0.01"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Satuan</label>
+                        <input type="text"
+                               name="satuan"
+                               th:value="${produk.satuan}"
+                               maxlength="20"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stok Minimum</label>
+                        <input type="number"
+                               name="stokMinimum"
+                               th:value="${produk.stokMinimum}"
+                               min="0"
+                               required>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/produk}" class="btn-secondary">
+                            Batal
+                        </a>
+
+                        <button type="submit" class="btn-primary">
+                            Simpan Perubahan
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

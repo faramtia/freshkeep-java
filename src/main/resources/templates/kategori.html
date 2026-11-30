@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori Produk - FreshKeep</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">📦</div>
+            <div class="brand-text">
+                <h2>FreshKeep</h2>
+                <p>Inventory Management</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU UTAMA</p>
+
+        <nav class="menu">
+
+            <a th:href="@{/}">
+                <span class="menu-icon">▦</span>
+                <span class="menu-label">Dashboard</span>
+            </a>
+
+            <a th:href="@{/produk}">
+                <span class="menu-icon">📦</span>
+                <span class="menu-label">Data Produk</span>
+            </a>
+
+            <a th:href="@{/kategori}" class="active">
+                <span class="menu-icon">▤</span>
+                <span class="menu-label">Kategori</span>
+            </a>
+
+            <a th:href="@{/barang-masuk}">
+                <span class="menu-icon">📥</span>
+                <span class="menu-label">Barang Masuk</span>
+            </a>
+
+            <a th:href="@{/barang-keluar}">
+                <span class="menu-icon">📤</span>
+                <span class="menu-label">Barang Keluar</span>
+            </a>
+
+            <p class="menu-title">LAINNYA</p>
+
+            <a th:href="@{/kedaluwarsa}">
+                <span class="menu-icon">⏰</span>
+                <span class="menu-label">Kedaluwarsa</span>
+            </a>
+
+            <a th:href="@{/laporan}">
+                <span class="menu-icon">📊</span>
+                <span class="menu-label">Laporan</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h3>Kategori</h3>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div class="profile-info">
+                    <p>Administrator</p>
+                    <span>Pengelola Toko</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- HEADER -->
+        <div class="page-header">
+            <div>
+                <h1>Kategori Produk</h1>
+                <p>Kelola dan lihat pengelompokan produk FreshKeep.</p>
+            </div>
+
+            <a th:href="@{/produk/tambah}" class="btn-primary">
+                + Tambah Produk
+            </a>
+        </div>
+
+
+        <!-- PESAN ERROR -->
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+
+        <!-- RINGKASAN -->
+        <section class="content-card">
+
+            <h2>Ringkasan Kategori</h2>
+
+            <div class="report-summary">
+
+                <div class="report-card">
+                    <p>Total Seluruh Produk</p>
+                    <h2 th:text="${totalProduk}">0</h2>
+                </div>
+
+                <div class="report-card">
+                    <p>Produk Makanan</p>
+                    <h2 th:text="${#lists.size(produkPerKategori.get('MAKANAN'))}">
+                        0
+                    </h2>
+                </div>
+
+                <div class="report-card">
+                    <p>Produk Minuman</p>
+                    <h2 th:text="${#lists.size(produkPerKategori.get('MINUMAN'))}">
+                        0
+                    </h2>
+                </div>
+
+            </div>
+
+            <div class="report-summary">
+
+                <div class="report-card">
+                    <p>Produk Nonmakanan</p>
+                    <h2 th:text="${#lists.size(produkPerKategori.get('NONMAKANAN'))}">
+                        0
+                    </h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- KATEGORI MAKANAN -->
+        <section class="content-card">
+
+            <h2>Produk Makanan</h2>
+            <p>Daftar produk yang termasuk kategori makanan.</p>
+
+            <div class="table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Satuan</th>
+                            <th>Stok Minimum</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="produk, iter :
+                            ${produkPerKategori.get('MAKANAN')}">
+
+                            <td th:text="${iter.count}"></td>
+                            <td th:text="${produk.nama}"></td>
+                            <td th:text="${produk.harga}"></td>
+                            <td th:text="${produk.satuan}"></td>
+                            <td th:text="${produk.stokMinimum}"></td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(produkPerKategori.get('MAKANAN'))}">
+                            <td colspan="5" style="text-align:center;">
+                                Belum ada produk makanan.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- KATEGORI MINUMAN -->
+        <section class="content-card">
+
+            <h2>Produk Minuman</h2>
+            <p>Daftar produk yang termasuk kategori minuman.</p>
+
+            <div class="table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Satuan</th>
+                            <th>Stok Minimum</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="produk, iter :
+                            ${produkPerKategori.get('MINUMAN')}">
+
+                            <td th:text="${iter.count}"></td>
+                            <td th:text="${produk.nama}"></td>
+                            <td th:text="${produk.harga}"></td>
+                            <td th:text="${produk.satuan}"></td>
+                            <td th:text="${produk.stokMinimum}"></td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(produkPerKategori.get('MINUMAN'))}">
+                            <td colspan="5" style="text-align:center;">
+                                Belum ada produk minuman.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- KATEGORI NONMAKANAN -->
+        <section class="content-card">
+
+            <h2>Produk Nonmakanan</h2>
+            <p>Daftar produk yang termasuk kategori nonmakanan.</p>
+
+            <div class="table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Satuan</th>
+                            <th>Stok Minimum</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="produk, iter :
+                            ${produkPerKategori.get('NONMAKANAN')}">
+
+                            <td th:text="${iter.count}"></td>
+                            <td th:text="${produk.nama}"></td>
+                            <td th:text="${produk.harga}"></td>
+                            <td th:text="${produk.satuan}"></td>
+                            <td th:text="${produk.stokMinimum}"></td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(produkPerKategori.get('NONMAKANAN'))}">
+                            <td colspan="5" style="text-align:center;">
+                                Belum ada produk nonmakanan.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

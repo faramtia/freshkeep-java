@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshKeep - Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #26352d;
+        }
+
+        header {
+            background: #174d36;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            margin-top: 6px;
+            color: #d5e9dc;
+        }
+
+        main {
+            padding: 35px 40px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .card p {
+            color: #718078;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            color: #174d36;
+        }
+
+        @media (max-width: 700px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>FreshKeep</h1>
+        <p>Sistem Manajemen Persediaan Toko</p>
+    </header>
+
+    <main>
+        <div class="welcome">
+            <h2>Dashboard</h2>
+            <p>Selamat datang di sistem FreshKeep.</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Produk</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="card">
+                <p>Stok Menipis</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="card">
+                <p>Barang Masuk</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="card">
+                <p>Mendekati Kedaluwarsa</p>
+                <h2>0</h2>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

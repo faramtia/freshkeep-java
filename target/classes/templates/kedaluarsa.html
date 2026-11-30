@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedaluwarsa - FreshKeep</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>FreshKeep</h2>
+            <p>Inventory Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/produk}">Data Produk</a>
+            <a th:href="@{/kategori}">Kategori</a>
+            <a th:href="@{/barang-masuk}">Barang Masuk</a>
+            <a th:href="@{/barang-keluar}">Barang Keluar</a>
+            <a th:href="@{/kedaluwarsa}" class="active">Kedaluwarsa</a>
+            <a th:href="@{/laporan}">Laporan</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1>Informasi Kedaluwarsa</h1>
+                <p>
+                    Pantau tanggal kedaluwarsa setiap batch produk
+                    dalam inventaris FreshKeep.
+                </p>
+            </div>
+        </div>
+
+
+        <!-- PESAN ERROR -->
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+
+        <!-- RINGKASAN -->
+        <section class="content-card">
+
+            <h2>Daftar Batch Produk</h2>
+
+            <p>
+                Informasi stok dan tanggal kedaluwarsa setiap batch produk.
+            </p>
+
+            <div class="table-responsive">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Produk</th>
+                            <th>ID Batch</th>
+                            <th>Sisa Stok</th>
+                            <th>Tanggal Masuk</th>
+                            <th>Tanggal Kedaluwarsa</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="batch, iter : ${daftarBatch}">
+
+                            <td th:text="${iter.count}"></td>
+
+                            <td th:text="${namaProduk[batch.produkId] != null
+                                ? namaProduk[batch.produkId]
+                                : 'Produk tidak ditemukan'}">
+                            </td>
+
+                            <td th:text="${batch.id}"></td>
+
+                            <td th:text="${batch.stok}"></td>
+
+                            <td th:text="${#temporals.format(
+                                batch.tanggalMasuk,
+                                'dd-MM-yyyy')}">
+                            </td>
+
+                            <td>
+                                <span th:if="${batch.tanggalKedaluwarsa == null}">
+                                    Tidak ditentukan
+                                </span>
+
+                                <span th:if="${batch.tanggalKedaluwarsa != null}"
+                                      th:text="${#temporals.format(
+                                          batch.tanggalKedaluwarsa,
+                                          'dd-MM-yyyy')}">
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <!-- Tanpa tanggal kedaluwarsa -->
+                                <span th:if="${batch.tanggalKedaluwarsa == null}"
+                                      class="status-badge status-neutral">
+                                    Tanpa Tanggal
+                                </span>
+
+                                <!-- Sudah kedaluwarsa -->
+                                <span th:if="${batch.tanggalKedaluwarsa != null
+                                    and batch.tanggalKedaluwarsa.isBefore(hariIni)}"
+                                      class="status-badge status-danger">
+                                    Kedaluwarsa
+                                </span>
+
+                                <!-- Segera kedaluwarsa -->
+                                <span th:if="${batch.tanggalKedaluwarsa != null
+                                    and !batch.tanggalKedaluwarsa.isBefore(hariIni)
+                                    and !batch.tanggalKedaluwarsa.isAfter(batasPeringatan)}"
+                                      class="status-badge status-warning">
+                                    Segera Kedaluwarsa
+                                </span>
+
+                                <!-- Masih aman -->
+                                <span th:if="${batch.tanggalKedaluwarsa != null
+                                    and batch.tanggalKedaluwarsa.isAfter(batasPeringatan)}"
+                                      class="status-badge status-safe">
+                                    Masih Aman
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- Jika belum ada batch -->
+                        <tr th:if="${#lists.isEmpty(daftarBatch)}">
+                            <td colspan="7" style="text-align:center;">
+                                Belum ada data batch produk.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p style="margin-top: 16px; color: #6b7280; font-size: 13px;">
+                Keterangan: Segera kedaluwarsa berarti tanggal kedaluwarsa
+                berada dalam rentang 30 hari ke depan.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

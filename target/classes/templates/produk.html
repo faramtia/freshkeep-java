@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Data Produk | FreshKeep</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">📦</div>
+          <div class="brand-text">
+            <h2>FreshKeep</h2>
+            <p>Inventory Management</p>
+          </div>
+        </div>
+
+        <p class="menu-title">MENU UTAMA</p>
+
+        <nav class="menu">
+          <a href="/">
+            <span class="menu-icon">▦</span>
+            <span class="menu-label">Dashboard</span>
+          </a>
+
+          <a href="/produk" class="active">
+            <span class="menu-icon">📦</span>
+            <span class="menu-label">Data Produk</span>
+          </a>
+
+          <a href="/kategori">
+            <span class="menu-icon">▤</span>
+            <span class="menu-label">Kategori</span>
+          </a>
+
+          <a href="/barang-masuk">
+            <span class="menu-icon">📥</span>
+            <span class="menu-label">Barang Masuk</span>
+          </a>
+
+          <a href="/barang-keluar">
+            <span class="menu-icon">📤</span>
+            <span class="menu-label">Barang Keluar</span>
+          </a>
+
+          <p class="menu-title">LAINNYA</p>
+
+          <a href="/kedaluwarsa">
+            <span class="menu-icon">⏰</span>
+            <span class="menu-label">Kedaluwarsa</span>
+          </a>
+
+          <a href="/laporan">
+            <span class="menu-icon">📊</span>
+            <span class="menu-label">Laporan</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <header class="topbar">
+          <h3>Data Produk</h3>
+
+          <div class="profile">
+            <div class="avatar">A</div>
+            <div class="profile-info">
+              <p>Administrator</p>
+              <span>Pengelola Toko</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="welcome">
+            <h1>Data Produk</h1>
+            <p>Kelola seluruh produk yang tersedia di toko.</p>
+          </div>
+
+          <div class="panel">
+            <div class="page-header">
+              <div>
+                <h2>Data Produk</h2>
+                <p>Kelola seluruh produk FreshKeep.</p>
+              </div>
+
+              <a th:href="@{/produk/tambah}" class="btn-primary">
+                + Tambah Produk
+              </a>
+            </div>
+
+            <div th:if="${error}" class="empty-note" th:text="${error}"></div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Satuan</th>
+                    <th>Stok Minimum</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr th:each="produk, iter : ${daftarProduk}">
+                    <td th:text="${iter.count}">1</td>
+                    <td th:text="${produk.nama}">Beras</td>
+                    <td th:text="${produk.kategori}">MAKANAN</td>
+
+                    <td
+                      th:text="${'Rp ' +
+            #numbers.formatDecimal(
+            produk.harga, 0, 'POINT', 0, 'COMMA')}"
+                    >
+                      Rp 15.000
+                    </td>
+
+                    <td th:text="${produk.satuan}">Kg</td>
+                    <td th:text="${produk.stokMinimum}">5</td>
+
+                    <td>
+                      <a
+                        th:href="@{/produk/edit/{id}(id=${produk.id})}"
+                        class="btn-edit"
+                      >
+                        Edit
+                      </a>
+
+                      <form
+                        th:action="@{/produk/hapus/{id}(id=${produk.id})}"
+                        method="post"
+                        style="display: inline"
+                        onsubmit="
+                          return confirm('Yakin ingin menghapus produk ini?');
+                        "
+                      >
+                        <button type="submit" class="btn-delete">Hapus</button>
+                      </form>
+                    </td>
+                  </tr>
+
+                  <tr
+                    th:if="${daftarProduk != null and daftarProduk.isEmpty()}"
+                  >
+                    <td colspan="7" class="empty-note">
+                      Belum ada data produk.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
